@@ -263,7 +263,7 @@ a{color:inherit;text-decoration:none}
 .ftr-brand p{margin-top:4px}
 .ftr-note strong{color:var(--ink-soft)}
 .ftr-fine{margin-top:8px;font-size:11.5px;color:#9C9082}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.94em}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:0}
 .ftr-fine .ph{
   background:#F0E3D2;color:var(--accent-dark);font-weight:700;
   padding:1px 6px;border-radius:5px;
