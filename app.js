@@ -471,10 +471,11 @@
         </div>
       </div>
 
-      <div class="phone-flag" id="phoneFlag">
+      ${STORE.phone ? '' : `      <div class="phone-flag" id="phoneFlag">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#B4553A" stroke-width="1.7"/><path d="M12 8v5" stroke="#B4553A" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.1" fill="#B4553A"/></svg>
         <span><b>ضع رقمك هنا</b> — ده رقم واتساب المتجر في النموذج. أول ما يتحط، الطلب بيتبعت عليه على طول من غير ما العميل يختار رقم.</span>
       </div>
+`}
 
       <button class="preview-toggle" type="button" id="previewBtn" aria-expanded="false">
         <span>معاينة رسالة الطلب</span>
