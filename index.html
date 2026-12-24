@@ -14,13 +14,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="توتة كيدز">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
 
 <div class="demo-strip">
-  <span class="dot" aria-hidden="true"></span>
-  نسخة تجريبية — الموقع للعرض فقط، المنتجات والأسعار توضيحية
+  <span class="demo-note"><span class="dot" aria-hidden="true"></span>
+  نسخة تجريبية — الموقع للعرض فقط، المنتجات والأسعار توضيحية</span>
+  <button class="pwa-install" id="pwaInstall" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 3.6-3.6M12 14l-3.6-3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5v1A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    ثبّت التطبيق
+  </button>
 </div>
 
 <header class="hdr">
@@ -140,5 +148,41 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="app.js"></script>
+<script>
+/* PWA: تسجيل السيرفس وركر وزر التثبيت */
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  var btn = document.getElementById('pwaInstall');
+  var deferred = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                   window.navigator.standalone === true;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (btn && !standalone) btn.hidden = false;
+  });
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () {
+        deferred = null;
+        btn.hidden = true;
+      });
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    if (btn) btn.hidden = true;
+  });
+})();
+</script>
 </body>
 </html>
