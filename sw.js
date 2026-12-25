@@ -1,5 +1,5 @@
 /* توتة كيدز — service worker: الصفحة والصور الأساسية تشتغل أوفلاين */
-const CACHE = 'tote-kids-v2';
+const CACHE = 'tote-kids-v3';
 
 const CORE = [
   './',
